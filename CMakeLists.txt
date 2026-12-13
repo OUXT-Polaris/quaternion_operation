@@ -33,7 +33,10 @@ include_directories(
 
 add_library(quaternion_operation SHARED src/quaternion_operation.cpp)
 target_link_libraries(quaternion_operation Eigen3::Eigen Threads::Threads pthread)
-ament_target_dependencies(quaternion_operation rclcpp geometry_msgs tf2_ros)
+target_link_libraries(quaternion_operation
+  rclcpp::rclcpp
+  ${geometry_msgs_TARGETS}
+  tf2_ros::tf2_ros)
 ament_export_targets(export_quaternion_operation HAS_LIBRARY_TARGET)
 ament_export_libraries(quaternion_operation)
 
